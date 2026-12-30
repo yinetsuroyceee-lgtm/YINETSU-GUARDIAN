@@ -1,0 +1,61 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <!-- Loopback only: the patched agent dials the Guardian app on 127.0.0.1 so the
+         Guardian app can drive the memory of the target process. No traffic leaves
+         the phone and no internet connection is ever needed. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Shizuku: the client permission for the API 23+ Shizuku service. It is only
+         used for the silent install mode, the normal mode never touches it. -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <!-- Enables user-initiated APK installation through Android's system installer.
+         This does not grant silent-install privileges; Android still asks for confirmation. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <application
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+        android:usesCleartextTraffic="false">
+        <activity android:name="com.yinetsu.studio.TermsActivity" android:exported="false"
+            android:label="Yinetsu Guardian Terms" />
+        <activity android:name="com.yinetsu.studio.PatchActivity" android:exported="false"
+            android:label="Yinetsu Guardian Patcher" />
+        <activity android:name="com.yinetsu.studio.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <provider
+            android:name="com.yinetsu.studio.ApkProvider"
+            android:authorities="zenx.yinetsu.guardian.apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <!-- Shizuku delivers its binder through this provider, it must stay exported
+             and guarded by the system permission the Shizuku server expects. -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="zenx.yinetsu.guardian.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true" />
+        <service android:name="com.yinetsu.studio.FloatingMenuService" android:exported="false" android:stopWithTask="false" />
+        <service
+            android:name="com.yinetsu.studio.PatchingService"
+            android:exported="false"
+            android:stopWithTask="false" />
+        <service
+            android:name="com.yinetsu.studio.NativeFixtureService"
+            android:exported="false"
+            android:process=":nativefixture"
+            android:stopWithTask="false" />
+    </application>
+</manifest>

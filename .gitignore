@@ -1,0 +1,36 @@
+# Android / Gradle generated output
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.idsig
+
+# Native/compiler temporary output (keep shipped .so and .jar assets)
+*.o
+*.obj
+*.a
+*.so.tmp
+*.py[cod]
+__pycache__/
+.cache/
+ccache/
+
+# Node dependencies
+**/node_modules/
+
+# Local IDE state
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Locally compiled host test executable
+/tools/engine_neighbors_test
+
+# Local work artifacts (not part of the project)
+/logs/
+/artifacts/
+/dsh-agent-speedup/
+/dsh-workfish-compact-0.2.7.tgz
+/.cg/

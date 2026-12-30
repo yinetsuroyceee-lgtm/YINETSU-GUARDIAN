@@ -1,0 +1,10 @@
+<resources>
+    <color name="yinetsu_ink">#080A0F</color>
+    <color name="yinetsu_panel">#090B11</color>
+    <color name="yinetsu_yellow">#FFD337</color>
+    <color name="yinetsu_neutral_accent">#7C879B</color>
+    <color name="yinetsu_blue">#46A0FF</color>
+    <color name="yinetsu_red">#FF535F</color>
+    <color name="yinetsu_white">#FFFFFF</color>
+    <color name="guardian_icon_background">#080A0F</color>
+</resources>

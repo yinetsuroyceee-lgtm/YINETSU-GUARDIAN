@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="14dp"
+    android:background="@drawable/guardian_effect_card_bg">
+    <TextView android:id="@+id/effect_title" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="#FFFFFF"
+        android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/effect_description" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_marginTop="3dp"
+        android:textColor="#9AA6B8" android:textSize="10sp" />
+    <SeekBar android:id="@+id/effect_intensity" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:max="100" />
+</LinearLayout>

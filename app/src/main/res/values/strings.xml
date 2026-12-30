@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Yinetsu Guardian</string>
+    <string name="overlay_channel_name">Yinetsu Guardian interface</string>
+    <string name="overlay_channel_description">Keeps the Yinetsu Guardian floating interface available</string>
+</resources>

@@ -1,0 +1,10 @@
+{
+  "versionName": "1.0.0-beta-release",
+  "versionCode": 53,
+  "apkFile": "Yinetsu-Guardian-1.0.0-beta-release.apk",
+  "sha256": "1251b9059c733eedaa06ab679e1dfa0aeedccf66f454826e7bb4a6fd65025449",
+  "releaseDate": "2026-12-23",
+  "minSdk": 23,
+  "required": false,
+  "changelog": "Universal patching: DexSurgeon salvage rebuilds a dex whose smali tree fails to assemble (Rebuild Failed / Smali Failed is gone); per-class skip keeps the surgical fast path alive; per-stage timing marks in logcat tag YinetsuPatch; versionName fixed to 1.0.0-beta-release (code 53)."
+}
